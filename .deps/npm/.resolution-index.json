@@ -1,0 +1,10 @@
+{
+  "contract/inheritance.sol": {
+    "__sources__": {
+      "contract/inheritance.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/*\n========================================\nTask 1: Inheritance\n========================================\n*/\n\n// Base contract\ncontract Animal {\n    string public animalType;\n\n    constructor(string memory _type) {\n        animalType = _type;\n    }\n\n    function speak() public pure virtual returns (string memory) {\n        return \"Animal makes a generic sound\";\n    }\n}\n\n// Child contract: Dog\ncontract Dog is Animal {\n    constructor() Animal(\"Dog\") {}\n\n    function speak() public pure override returns (string memory) {\n        return \"Bark\";\n    }\n}\n\n// Child contract: Cat\ncontract Cat is Animal {\n    constructor() Animal(\"Cat\") {}\n\n    function speak() public pure override returns (string memory) {\n        return \"Meow\";\n    }\n}\n\n/*\n========================================\nTask 2: Library\n========================================\n*/\n\n// Library\nlibrary MathLib {\n    event OperationPerformed(string operation, uint result);\n\n    function sub(uint a, uint b) internal pure returns (uint) {\n        require(a >= b, \"Subtraction underflow\");\n        return a - b;\n    }\n\n    function multiply(uint a, uint b) internal pure returns (uint) {\n        return a * b;\n    }\n}\n\n// Contract using the library\ncontract Calculator {\n    using MathLib for uint;\n\n    event Calculation(string operation, uint result);\n\n    function subtract(uint a, uint b) public returns (uint) {\n        uint result = a.sub(b);\n        emit Calculation(\"SUBTRACT\", result);\n        return result;\n    }\n\n    function multiplyNumbers(uint a, uint b) public returns (uint) {\n        uint result = a.multiply(b);\n        emit Calculation(\"MULTIPLY\", result);\n        return result;\n    }\n}",
+        "file": "contract/inheritance.sol"
+      }
+    }
+  }
+}
